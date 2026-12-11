@@ -27,13 +27,17 @@ The appearance settings are removed, because there is only one theme.
 
 ## Install
 
-There are no releases yet. Build the app from source:
+Download the APK from the [latest release](https://github.com/grawasz/Voice-EInk/releases/latest), copy it to the reader and install it from the file manager.
+
+The released APK is a debug build, signed with a debug key.
+
+To build the app from source:
 
 ```sh
 ./gradlew :app:assembleFossDebug
 ```
 
-The APK is written to `app/build/outputs/apk/foss/debug/`. Copy it to the reader and install it from the file manager.
+The APK is written to `app/build/outputs/apk/foss/debug/`.
 
 The application id is `de.ph1b.audiobook.eink` and the name is "Voice E-Ink", so it installs next to the original Voice.
 
