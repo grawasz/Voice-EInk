@@ -67,6 +67,7 @@ fun Project.baseSetup() {
       }
       minSdk = libs.findVersion("sdk-min").get().requiredVersion.toInt()
     }
+    buildToolsVersion = "37.0.0"
     val compileSdkVersion = libs.findVersion("sdk-compile").get().requiredVersion.split(".")
     compileSdk {
       version =

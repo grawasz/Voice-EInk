@@ -1,5 +1,5 @@
 [versions]
-sdk-compile = "37.2"
+sdk-compile = "36"
 sdk-min = "28"
 sdk-target = "36"
 sdk-robolectric = "35"
