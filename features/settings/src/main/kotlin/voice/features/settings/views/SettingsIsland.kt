@@ -2,6 +2,7 @@
 
 package voice.features.settings.views
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -57,6 +58,7 @@ internal fun SettingsIsland(
   content: @Composable ColumnScope.() -> Unit,
 ) {
   Surface(
+    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
     modifier = modifier.fillMaxWidth(),
     shape = MaterialTheme.shapes.extraLargeIncreased,
     color = containerColor,

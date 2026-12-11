@@ -2,6 +2,7 @@
 
 package voice.features.playbackScreen.view
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.fadeIn
@@ -9,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,9 +21,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -51,25 +52,26 @@ internal fun ChapterSwitcher(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(8.dp),
   ) {
-    FilledTonalIconButton(
+    IconButton(
       onClick = onSkipToPrevious,
-      shapes = IconButtonDefaults.shapes(),
       modifier =
-        Modifier.size(IconButtonDefaults.mediumContainerSize()).testTag("previous_chapter"),
+        Modifier.size(ChapterButtonSize).testTag("previous_chapter"),
     ) {
       Icon(
+        modifier = Modifier.size(40.dp),
         painter = painterResource(UiR.drawable.ic_skip_previous),
         contentDescription = stringResource(R.string.playback_chapter_previous),
       )
     }
     Surface(
       onClick = onChapterClick,
-      modifier = Modifier.weight(1F).heightIn(min = 56.dp),
-      shape = MaterialTheme.shapes.largeIncreased,
-      color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85F),
+      modifier = Modifier.weight(1F).heightIn(min = ChapterButtonSize),
+      shape = CircleShape,
+      color = MaterialTheme.colorScheme.surface,
+      border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
     ) {
       Row(
-        modifier = Modifier.padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
+        modifier = Modifier.padding(start = 24.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
       ) {
         AnimatedContent(
@@ -91,7 +93,6 @@ internal fun ChapterSwitcher(
               modifier = Modifier.testTag("chapter_counter"),
               text = stringResource(R.string.playback_chapter_counter, label.number, chapterCount),
               style = MaterialTheme.typography.labelMedium,
-              color = MaterialTheme.colorScheme.primary,
             )
             if (label.name != null) {
               MarqueeText(
@@ -109,18 +110,21 @@ internal fun ChapterSwitcher(
         )
       }
     }
-    FilledTonalIconButton(
+    IconButton(
       onClick = onSkipToNext,
-      shapes = IconButtonDefaults.shapes(),
-      modifier = Modifier.size(IconButtonDefaults.mediumContainerSize()),
+      modifier = Modifier.size(ChapterButtonSize),
     ) {
       Icon(
+        modifier = Modifier.size(40.dp),
         painter = painterResource(UiR.drawable.ic_skip_next),
         contentDescription = stringResource(R.string.playback_chapter_next),
       )
     }
   }
 }
+
+// ux: e-ink: touch is less exact, so the targets are large
+private val ChapterButtonSize = 64.dp
 
 private data class ChapterLabel(
   val number: Int,

@@ -2,6 +2,7 @@
 
 package voice.features.bookOverview.author
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -261,7 +262,7 @@ private fun Portrait(
   val colors = MaterialTheme.colorScheme
   Box(
     modifier =
-      modifier.clip(MaterialShapes.Cookie12Sided.toShape()).background(colors.secondaryContainer),
+      modifier.clip(CircleShape).background(colors.secondaryContainer),
     contentAlignment = Alignment.Center,
   ) {
     Icon(

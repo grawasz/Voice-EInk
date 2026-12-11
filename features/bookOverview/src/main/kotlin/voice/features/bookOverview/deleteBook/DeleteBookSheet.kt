@@ -2,6 +2,7 @@
 
 package voice.features.bookOverview.deleteBook
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -32,7 +33,7 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import voice.core.ui.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
@@ -242,7 +243,6 @@ private fun DeleteHero(
       animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMediumLow),
       label = "coverLean",
     )
-  val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie9Sided) }
   val shake = remember { Animatable(0F) }
   LaunchedEffect(armed) {
     if (armed) {
@@ -289,7 +289,7 @@ private fun DeleteHero(
       contentAlignment = Alignment.Center,
     ) {
       Box(
-        Modifier.matchParentSize().background(colors.error, MorphShape(morph, lean)),
+        Modifier.matchParentSize().background(colors.error, CircleShape),
       )
       Icon(
         painter = painterResource(UiR.drawable.ic_delete),

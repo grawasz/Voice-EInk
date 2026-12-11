@@ -2,6 +2,8 @@
 
 package voice.features.playbackScreen.view
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
@@ -87,12 +89,13 @@ internal fun ActionToolbar(
   modifier: Modifier = Modifier,
 ) {
   val speedFormat = remember { DecimalFormat("0.0#") }
-  HorizontalFloatingToolbar(
-    expanded = true,
-    modifier = modifier,
-    colors = FloatingToolbarDefaults.vibrantFloatingToolbarColors(),
-  ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+  // ux: e-ink: plain icons across the width, and only an active option is filled
+  Box(modifier = modifier) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
       val sleepTimerActive = sleepTimerState is BookPlayViewState.SleepTimerViewState.Enabled
       ToolbarAction(
         active = sleepTimerActive,
@@ -155,7 +158,7 @@ private fun BookmarkAction(
       burst.animateTo(1F, tween(durationMillis = 700, easing = FastOutSlowInEasing))
     }
   }
-  val burstShape = MaterialShapes.SoftBurst.toShape()
+  val burstShape = CircleShape
   val burstColor = MaterialTheme.colorScheme.tertiary
   Box(modifier = modifier, contentAlignment = Alignment.Center) {
     if (burst.value < 1F) {
@@ -250,30 +253,29 @@ private fun ToolbarActionContent(
   modifier: Modifier = Modifier,
 ) {
   val interactionSource = remember { MutableInteractionSource() }
-  val pressed by interactionSource.collectIsPressedAsState()
   val colors = MaterialTheme.colorScheme
   val inactiveContent = LocalContentColor.current
   // a11y: The vibrant toolbar sits on primaryContainer, so active items invert it for maximum
   // contrast.
   val container by
     animateColorAsState(
-      targetValue = if (active) colors.onPrimaryContainer else Color.Transparent,
+      targetValue = if (active) colors.primary else Color.Transparent,
       label = "toolbarContainer",
     )
   val content by
     animateColorAsState(
-      targetValue = if (active) colors.primaryContainer else inactiveContent,
+      targetValue = if (active) colors.onPrimary else inactiveContent,
       label = "toolbarContent",
     )
   val corner by
     animateDpAsState(
-      targetValue = if (pressed) 12.dp else 24.dp,
+      targetValue = 32.dp,
       animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMedium),
       label = "toolbarCorner",
     )
   val scale by
     animateFloatAsState(
-      targetValue = if (pressed) 0.9F else 1F,
+      targetValue = 1F,
       animationSpec = spring(dampingRatio = 0.4F, stiffness = Spring.StiffnessMedium),
       label = "toolbarScale",
     )
@@ -285,8 +287,8 @@ private fun ToolbarActionContent(
           scaleY = scale
         }
         .animateContentSize(spring(dampingRatio = 0.6F, stiffness = Spring.StiffnessMediumLow))
-        .height(48.dp)
-        .widthIn(min = 48.dp)
+        .height(64.dp)
+        .widthIn(min = 64.dp)
         .clip(RoundedCornerShape(corner))
         .background(container)
         .combinedClickable(
@@ -304,23 +306,28 @@ private fun ToolbarActionContent(
             selectable -> selected = active
           }
         }
-        .padding(horizontal = if (label != null) 10.dp else 12.dp),
+        .padding(horizontal = if (label != null) 14.dp else 12.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.Center,
   ) {
-    Icon(painter = painterResource(icon), contentDescription = null, tint = content)
+    Icon(
+      modifier = Modifier.size(32.dp),
+      painter = painterResource(icon),
+      contentDescription = null,
+      tint = content,
+    )
     if (label != null) {
       Spacer(Modifier.width(4.dp))
       if (rollLabel) {
         RollingText(
           text = label,
-          style = MaterialTheme.typography.labelLargeEmphasized,
+          style = MaterialTheme.typography.titleMediumEmphasized,
           color = content,
         )
       } else {
         Text(
           text = label,
-          style = MaterialTheme.typography.labelLargeEmphasized.copy(fontFeatureSettings = "tnum"),
+          style = MaterialTheme.typography.titleMediumEmphasized.copy(fontFeatureSettings = "tnum"),
           color = content,
         )
       }

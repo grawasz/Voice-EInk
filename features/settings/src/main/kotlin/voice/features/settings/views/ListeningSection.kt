@@ -2,6 +2,7 @@
 
 package voice.features.settings.views
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
@@ -374,7 +375,7 @@ private fun SkipIllustration(amount: Duration) {
     Box(
       modifier =
         Modifier.size(36.dp)
-          .background(MaterialTheme.colorScheme.primary, MaterialShapes.Cookie9Sided.toShape()),
+          .background(MaterialTheme.colorScheme.primary, CircleShape),
       contentAlignment = Alignment.Center,
     ) {
       Icon(

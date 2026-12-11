@@ -2,6 +2,8 @@
 
 package voice.features.cover.crop
 
+import voice.core.ui.NoDialogDim
+import androidx.compose.foundation.BorderStroke
 import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -88,10 +90,12 @@ fun EditCoverDialog(
   var crop: Rect? by remember { mutableStateOf(null) }
   var saving by remember { mutableStateOf(false) }
   val colors = MaterialTheme.colorScheme
+  NoDialogDim()
   Surface(
     modifier = modifier,
     shape = MaterialTheme.shapes.extraLarge,
     color = colors.surfaceContainerHigh,
+    border = BorderStroke(2.dp, colors.outline),
   ) {
     Column(Modifier.padding(24.dp)) {
       Row(verticalAlignment = Alignment.CenterVertically) {

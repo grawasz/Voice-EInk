@@ -2,6 +2,7 @@
 
 package voice.features.settings.views
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -107,7 +108,7 @@ internal fun AboutFooter(
               scaleX = squish.value
               scaleY = squish.value
             }
-            .background(colors.primary, MaterialShapes.Cookie9Sided.toShape()),
+            .background(colors.primary, CircleShape),
         )
         Icon(
           modifier = Modifier.size(32.dp),

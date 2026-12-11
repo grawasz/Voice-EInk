@@ -53,7 +53,6 @@ internal fun BookPlayContent(
   contentPadding: PaddingValues,
   viewState: BookPlayViewState,
   bookId: BookId,
-  clock: () -> Float,
   sideBySide: Boolean,
   onPlayClick: () -> Unit,
   onRewindClick: () -> Unit,
@@ -83,7 +82,8 @@ internal fun BookPlayContent(
         bookId = bookId,
         cover = viewState.cover,
         playing = viewState.playing,
-        swipeEnabled = viewState.showPreviousNextButtons,
+        // ux: e-ink: the cover would follow the finger and leave ghosts, the chapter buttons do this
+        swipeEnabled = false,
         onPlayPause = onPlayClick,
         onSwipeToNext = onSkipToNext,
         onSwipeToPrevious = onSkipToPrevious,
@@ -136,7 +136,6 @@ internal fun BookPlayContent(
             playedTime = viewState.playedTime,
             duration = viewState.duration,
             playing = viewState.playing,
-            clock = clock,
             onSeek = onSeek,
             jumpBack = viewState.jumpBack,
             unavailable = viewState.unavailable,
@@ -198,8 +197,7 @@ internal fun BookPlayContent(
           onBookmarkLongClick = onBookmarkLongClick,
           onSkipSilenceClick = onSkipSilenceClick,
           onVolumeBoostClick = onVolumeBoostClick,
-          // ux: with labels the toolbar may get wider than the padded column on narrow phones
-          modifier = Modifier.wrapContentWidth(unbounded = true).entrance(entrance, 4),
+          modifier = Modifier.fillMaxWidth().entrance(entrance, 4),
         )
     }
   }
@@ -216,10 +214,6 @@ internal fun BookPlayContent(
         Row(Modifier.fillMaxWidth()) {
           CloseButton(onClick = onCloseClick)
           Spacer(Modifier.weight(1F))
-          // ux: the chapter switcher is the first to go when the window gets short
-          if (viewState.showPreviousNextButtons) {
-            ChaptersButton(onClick = onCurrentChapterClick)
-          }
           BookActionsButton(onClick = onBookActionsClick)
         }
         cover(
@@ -271,7 +265,7 @@ private enum class Control(
   Seek(12.dp, 12.dp),
   UpNext(16.dp, 12.dp),
   Transport(8.dp, 8.dp),
-  Toolbar(20.dp, 12.dp),
+  Toolbar(24.dp, 12.dp),
 }
 
 /** ux: When the height runs out, the controls give way from the end of this list. */
@@ -394,7 +388,7 @@ private fun ControlsLayout(
 }
 
 private val HORIZONTAL_PADDING = 24.dp
-private val REGULAR_PLAY_BUTTON = 104.dp
+private val REGULAR_PLAY_BUTTON = 96.dp
 private val COMPACT_PLAY_BUTTON = 80.dp
 private val MIN_COVER_HEIGHT = 120.dp
 

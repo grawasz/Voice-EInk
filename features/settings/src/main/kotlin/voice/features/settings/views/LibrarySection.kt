@@ -2,6 +2,7 @@
 
 package voice.features.settings.views
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
@@ -156,7 +157,8 @@ private fun FolderNames(folderNames: List<String>) {
 private fun FolderChip(text: String) {
   Surface(
     shape = CircleShape,
-    color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.14F),
+    color = MaterialTheme.colorScheme.surface,
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     contentColor = LocalContentColor.current,
   ) {
     Text(

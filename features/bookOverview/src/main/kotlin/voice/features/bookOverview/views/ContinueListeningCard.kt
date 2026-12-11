@@ -2,6 +2,7 @@
 
 package voice.features.bookOverview.views
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +18,6 @@ import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -69,15 +69,8 @@ internal fun ContinueListeningCard(
         modifier
           .fillMaxWidth()
           .clip(MaterialTheme.shapes.extraLargeIncreased)
-          .background(colors.surfaceContainerHigh)
-          .background(
-            Brush.linearGradient(
-              listOf(
-                colors.primaryContainer.copy(alpha = tint),
-                colors.tertiaryContainer.copy(alpha = tint),
-              ),
-            ),
-          )
+          .background(colors.surface)
+          .border(2.dp, colors.outline, MaterialTheme.shapes.extraLargeIncreased)
           .libraryItemClickable(selected, onClick = onClick, onLongClick = onLongClick)
           .testTag("continue_listening")
           .padding(20.dp),
@@ -145,22 +138,17 @@ internal fun ContinueListeningCard(
                     cap = StrokeCap.Round,
                   )
                 }
-              // platform: Material takes the amplitude as a share of the room the stroke leaves in
-              // its container
-              val amplitude =
-                ProgressWave.Amplitude /
-                  ((WavyProgressIndicatorDefaults.LinearContainerHeight -
-                    ProgressWave.StrokeWidth) / 2)
               LinearWavyProgressIndicator(
                 progress = { book.progress },
                 modifier = Modifier.fillMaxWidth(),
                 color = colors.primary,
-                trackColor = colors.primary.copy(alpha = 0.2F),
+                trackColor = colors.surfaceContainerHighest,
                 stroke = stroke,
                 trackStroke = stroke,
-                amplitude = { if (playing) amplitude else 0F },
+                // ux: e-ink: a flat bar, as the wave moves all the time
+                amplitude = { 0F },
                 wavelength = ProgressWave.Wavelength,
-                waveSpeed = ProgressWave.Wavelength * ProgressWave.WavesPerSecond,
+                waveSpeed = 0.dp,
               )
               Spacer(Modifier.height(8.dp))
               // ux: the time left gets its full width first, the percentage gives way on narrow

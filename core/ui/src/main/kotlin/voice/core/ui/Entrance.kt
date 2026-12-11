@@ -19,7 +19,7 @@ class EntranceState internal constructor(initialProgress: Float) {
 
 @Composable
 fun rememberEntranceState(animate: Boolean = true): EntranceState {
-  val state = remember { EntranceState(initialProgress = if (animate) 0F else 1F) }
+  val state = remember { EntranceState(initialProgress = 1F) }
   LaunchedEffect(state) {
     state.progress.animateTo(1F, tween(durationMillis = 900, easing = LinearEasing))
   }

@@ -45,7 +45,7 @@ android {
   }
 
   defaultConfig {
-    applicationId = "de.ph1b.audiobook"
+    applicationId = "de.ph1b.audiobook.eink"
     versionName = providers.gradleProperty("voice.versionName").orNull ?: "1.0.0"
     // format: F-Droid replaces the next line with sed, keep it on one line.
     versionCode =

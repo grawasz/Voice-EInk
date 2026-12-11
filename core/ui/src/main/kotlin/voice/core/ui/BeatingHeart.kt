@@ -2,6 +2,7 @@
 
 package voice.core.ui
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -36,7 +37,7 @@ fun BeatingHeart(
     Box(
       Modifier.matchParentSize()
         .graphicsLayer { rotationZ = clock.value * 15F }
-        .background(containerColor, MaterialShapes.SoftBurst.toShape()),
+        .background(containerColor, CircleShape),
     )
     Icon(
       modifier =

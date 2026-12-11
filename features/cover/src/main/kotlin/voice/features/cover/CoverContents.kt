@@ -36,7 +36,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ContainedLoadingIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import voice.core.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialShapes
@@ -293,7 +293,7 @@ private fun Message(
       Box(
         Modifier.matchParentSize()
           .graphicsLayer { rotationZ = (1F - appear.value) * -45F }
-          .background(containerColor, shape.toShape()),
+          .background(containerColor, CircleShape),
       )
       Icon(
         painter = painterResource(icon),

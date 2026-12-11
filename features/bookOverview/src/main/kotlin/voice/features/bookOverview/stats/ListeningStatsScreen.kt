@@ -2,6 +2,8 @@
 
 package voice.features.bookOverview.stats
 
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.foundation.BorderStroke
 import android.content.res.Configuration
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -52,7 +54,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -220,6 +221,11 @@ private fun KindChips(
         selected = kind == selected,
         onClick = { onKindClick(kind) },
         label = { Text(kind.label()) },
+        colors =
+          FilterChipDefaults.filterChipColors(
+            selectedContainerColor = MaterialTheme.colorScheme.primary,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
+          ),
       )
     }
   }
@@ -234,8 +240,8 @@ private fun Hero(
   val colors = MaterialTheme.colorScheme
   Surface(
     shape = MaterialTheme.shapes.extraLargeIncreased,
-    // ux: the primary is a light tone in the dark theme, which glares as a whole tile
-    color = if (colors.surface.luminance() < 0.5F) colors.primaryContainer else colors.primary,
+    color = colors.surface,
+    border = BorderStroke(2.dp, colors.outline),
     modifier = Modifier.fillMaxWidth(),
   ) {
     Column(Modifier.padding(start = 24.dp, end = 12.dp, top = 12.dp, bottom = 20.dp)) {

@@ -1,6 +1,6 @@
 package voice.app.navigation
 
-import androidx.compose.material3.ModalBottomSheet
+import voice.core.ui.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden

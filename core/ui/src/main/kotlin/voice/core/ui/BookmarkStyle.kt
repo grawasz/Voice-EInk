@@ -2,6 +2,8 @@
 
 package voice.core.ui
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -58,7 +60,7 @@ fun bookmarkStyle(kind: Bookmark.Kind): BookmarkStyle {
     Bookmark.Kind.Quote ->
       BookmarkStyle(
         polygon = MaterialShapes.Cookie6Sided,
-        container = colors.secondaryContainer,
+        container = colors.surface,
         content = colors.onSecondaryContainer,
         pin = colors.secondary,
         icon = R.drawable.ic_format_quote,
@@ -83,7 +85,10 @@ fun BookmarkBadge(
   val style = bookmarkStyle(kind)
   Box(
     modifier =
-      modifier.size(size).background(color = style.container, shape = style.polygon.toShape()),
+      modifier
+        .size(size)
+        .background(color = style.container, shape = CircleShape)
+        .border(2.dp, MaterialTheme.colorScheme.outline, CircleShape),
     contentAlignment = Alignment.Center,
   ) {
     if (style.icon != null) {

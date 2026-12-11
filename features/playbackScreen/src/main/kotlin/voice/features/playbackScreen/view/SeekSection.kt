@@ -5,10 +5,7 @@ package voice.features.playbackScreen.view
 import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -38,15 +35,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -70,23 +63,20 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import java.text.DecimalFormat
-import kotlin.math.PI
 import kotlin.math.abs
-import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlin.math.sin
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
 import voice.core.strings.R as StringsR
-import voice.core.ui.ProgressWave
 import voice.core.ui.R as UiR
 import voice.core.ui.formatTime
 import voice.features.playbackScreen.BookPlayViewState
 
-private val HorizontalInset = 12.dp
+// ux: half of the thumb, so the bar lines up with the controls around it
+private val HorizontalInset = 4.dp
 private val AccessibilitySeekStep = 30.seconds
 
 @Composable
@@ -94,7 +84,6 @@ internal fun SeekSection(
   playedTime: Duration,
   duration: Duration,
   playing: Boolean,
-  clock: () -> Float,
   onSeek: (Duration) -> Unit,
   jumpBack: BookPlayViewState.JumpBackViewState?,
   onJumpBack: (id: Long) -> Unit,
@@ -139,11 +128,9 @@ internal fun SeekSection(
   val spokenMinutes = shownTime.inWholeMinutes
 
   Column(modifier = modifier) {
-    WavySeekBar(
+    SeekBar(
       fraction = shownFraction,
-      wavy = playing && !dragging,
       dragging = dragging,
-      clock = clock,
       bubbleText = shownTimeText,
       accessibilityFraction =
         if (spokenTime != null) {
@@ -197,7 +184,7 @@ internal fun SeekSection(
               modifier = Modifier.testTag("elapsed"),
               text = shownTimeText,
               style =
-                MaterialTheme.typography.labelLargeEmphasized.copy(fontFeatureSettings = "tnum"),
+                MaterialTheme.typography.titleMediumEmphasized.copy(fontFeatureSettings = "tnum"),
               color = elapsedColor,
             )
           },
@@ -243,7 +230,7 @@ internal fun SeekSection(
                 } else {
                   durationText
                 },
-              style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+              style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
               color = MaterialTheme.colorScheme.onSurfaceVariant,
               textAlign = TextAlign.Right,
             )
@@ -257,14 +244,14 @@ internal fun SeekSection(
                 )
               Text(
                 text = bookPercent,
-                style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+                style = MaterialTheme.typography.titleMedium.copy(fontFeatureSettings = "tnum"),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.graphicsLayer { alpha = percentAlpha },
               )
             }
           },
         ),
-      modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+      modifier = Modifier.fillMaxWidth(),
     ) { (elapsedSlot, pillSlot, remainingSlot, percentSlot), constraints ->
       val width = constraints.maxWidth
       val loose = constraints.copy(minWidth = 0, minHeight = 0)
@@ -298,12 +285,11 @@ internal fun SeekSection(
   }
 }
 
+// ux: e-ink: a flat, thick bar that only changes when the position does
 @Composable
-private fun WavySeekBar(
+private fun SeekBar(
   fraction: Float,
-  wavy: Boolean,
   dragging: Boolean,
-  clock: () -> Float,
   bubbleText: String,
   accessibilityFraction: Float,
   stateDescription: String,
@@ -314,29 +300,6 @@ private fun WavySeekBar(
 ) {
   val colors = MaterialTheme.colorScheme
   val haptics = LocalHapticFeedback.current
-  val amplitude by
-    animateFloatAsState(
-      targetValue = if (wavy) 1F else 0F,
-      animationSpec = spring(stiffness = Spring.StiffnessVeryLow),
-      label = "waveAmplitude",
-    )
-  val thumbWidth by
-    animateDpAsState(
-      targetValue = if (dragging) 3.dp else 5.dp,
-      label = "thumbWidth",
-    )
-  val thumbHeight by
-    animateDpAsState(
-      targetValue = if (dragging) 40.dp else 28.dp,
-      animationSpec = spring(dampingRatio = 0.45F, stiffness = Spring.StiffnessMedium),
-      label = "thumbHeight",
-    )
-  val bubbleScale by
-    animateFloatAsState(
-      targetValue = if (dragging) 1F else 0F,
-      animationSpec = spring(dampingRatio = 0.5F, stiffness = Spring.StiffnessMedium),
-      label = "bubbleScale",
-    )
   val currentFraction by rememberUpdatedState(fraction)
   val currentOnDrag by rememberUpdatedState(onDrag)
   val currentOnSeek by rememberUpdatedState(onSeek)
@@ -349,7 +312,7 @@ private fun WavySeekBar(
       Spacer(
         modifier =
           Modifier.fillMaxWidth()
-            .height(48.dp)
+            .height(56.dp)
             .semantics {
               contentDescription = name
               this.stateDescription = stateDescription
@@ -392,36 +355,23 @@ private fun WavySeekBar(
                 },
               )
             }
-            .drawWithCache {
-              val wavePath = Path()
-              onDrawBehind {
-                drawWavyTrack(
-                  path = wavePath,
-                  fraction = currentFraction,
-                  amplitudeFactor = amplitude,
-                  phase = clock() * 2F * PI.toFloat() * ProgressWave.WavesPerSecond,
-                  thumbWidth = thumbWidth.toPx(),
-                  thumbHeight = thumbHeight.toPx(),
-                  activeColor = colors.primary,
-                  inactiveColor = colors.secondaryContainer,
-                )
-              }
+            .drawBehind {
+              drawTrack(
+                fraction = currentFraction,
+                color = colors.primary,
+                background = colors.surface,
+              )
             },
       )
       Box(
         modifier =
-          Modifier.graphicsLayer {
-              scaleX = bubbleScale
-              scaleY = bubbleScale
-              alpha = bubbleScale.coerceIn(0F, 1F)
-              transformOrigin = TransformOrigin(0.5F, 1F)
-            }
+          Modifier.graphicsLayer { alpha = if (dragging) 1F else 0F }
             .background(colors.primary, CircleShape)
-            .padding(horizontal = 14.dp, vertical = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
       ) {
         Text(
           text = bubbleText,
-          style = MaterialTheme.typography.labelLargeEmphasized.copy(fontFeatureSettings = "tnum"),
+          style = MaterialTheme.typography.titleMediumEmphasized.copy(fontFeatureSettings = "tnum"),
           color = colors.onPrimary,
         )
       }
@@ -442,58 +392,42 @@ private fun WavySeekBar(
   }
 }
 
-private fun DrawScope.drawWavyTrack(
-  path: Path,
+private fun DrawScope.drawTrack(
   fraction: Float,
-  amplitudeFactor: Float,
-  phase: Float,
-  thumbWidth: Float,
-  thumbHeight: Float,
-  activeColor: Color,
-  inactiveColor: Color,
+  color: Color,
+  background: Color,
 ) {
   val inset = HorizontalInset.toPx()
-  val strokeWidth = ProgressWave.StrokeWidth.toPx()
-  val gap = 5.dp.toPx()
-  val centerY = size.height / 2
-  val end = size.width - inset
-  val thumbX = inset + (end - inset) * fraction
-  val amplitude = ProgressWave.Amplitude.toPx() * amplitudeFactor
-  val wavelength = ProgressWave.Wavelength.toPx()
-  val step = 1.5.dp.toPx()
-
-  val activeEnd = thumbX - thumbWidth / 2 - gap
-  if (activeEnd > inset) {
-    path.reset()
-    var x = inset
-    path.moveTo(x, centerY + amplitude * sin(phase))
-    while (x < activeEnd) {
-      x = min(x + step, activeEnd)
-      val angle = (x - inset) / wavelength * 2F * PI.toFloat() + phase
-      path.lineTo(x, centerY + amplitude * sin(angle))
-    }
-    drawPath(
-      path = path,
-      color = activeColor,
-      style = Stroke(width = strokeWidth, cap = StrokeCap.Round, join = StrokeJoin.Round),
-    )
-  }
-
-  val inactiveStart = thumbX + thumbWidth / 2 + gap
-  if (inactiveStart < end) {
-    drawLine(
-      color = inactiveColor,
-      start = Offset(inactiveStart, centerY),
-      end = Offset(end, centerY),
-      strokeWidth = strokeWidth,
-      cap = StrokeCap.Round,
-    )
-    drawCircle(color = activeColor, radius = 1.5.dp.toPx(), center = Offset(end, centerY))
-  }
-
+  val trackHeight = 14.dp.toPx()
+  val border = 2.dp.toPx()
+  val width = size.width - 2 * inset
+  val top = (size.height - trackHeight) / 2
+  val radius = CornerRadius(trackHeight / 2)
+  val thumbX = inset + width * fraction
   drawRoundRect(
-    color = activeColor,
-    topLeft = Offset(thumbX - thumbWidth / 2, centerY - thumbHeight / 2),
+    color = background,
+    topLeft = Offset(inset, top),
+    size = Size(width, trackHeight),
+    cornerRadius = radius,
+  )
+  drawRoundRect(
+    color = color,
+    topLeft = Offset(inset, top),
+    size = Size(width, trackHeight),
+    cornerRadius = radius,
+    style = Stroke(width = border),
+  )
+  drawRoundRect(
+    color = color,
+    topLeft = Offset(inset, top),
+    size = Size((thumbX - inset).coerceAtLeast(trackHeight), trackHeight),
+    cornerRadius = radius,
+  )
+  val thumbWidth = 8.dp.toPx()
+  val thumbHeight = 40.dp.toPx()
+  drawRoundRect(
+    color = color,
+    topLeft = Offset(thumbX - thumbWidth / 2, (size.height - thumbHeight) / 2),
     size = Size(thumbWidth, thumbHeight),
     cornerRadius = CornerRadius(thumbWidth / 2),
   )

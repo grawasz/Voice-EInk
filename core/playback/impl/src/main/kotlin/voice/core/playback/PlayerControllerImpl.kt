@@ -313,7 +313,8 @@ class PlayerControllerImpl(
       }
       tickJob = launch {
         while (isActive) {
-          delay(250.milliseconds)
+          // ux: e-ink: every tick redraws the progress bars and times
+          delay(30.seconds)
           emitSnapshot()
         }
       }

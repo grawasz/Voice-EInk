@@ -2,6 +2,7 @@
 
 package voice.features.folderPicker.folderPicker
 
+import androidx.compose.material3.FloatingActionButtonDefaults
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -141,6 +142,10 @@ private fun FolderOverviewView(
         if (viewState.showActions) {
           val text = stringResource(StringsR.string.common_action_add)
           ExtendedFloatingActionButton(
+            // ux: e-ink: black instead of a shadow, which shows as gray noise
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
             text = { Text(text) },
             // a11y: the text alone doesn't reach accessibility services
             icon = { Icon(painterResource(UiR.drawable.ic_add), contentDescription = text) },

@@ -396,7 +396,7 @@ internal fun BookInitial(
   Box(
     modifier =
       Modifier.size(44.dp)
-        .background(container, initialShapes[index % initialShapes.size].toShape())
+        .background(container, CircleShape)
         // a11y: the name next to it says the same
         .clearAndSetSemantics {},
     contentAlignment = Alignment.Center,

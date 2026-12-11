@@ -2,6 +2,7 @@
 
 package voice.core.ui
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -60,13 +61,6 @@ fun PlayButton(
   val animate = animationsEnabled()
   val interactionSource = remember { MutableInteractionSource() }
   val pressed by interactionSource.collectIsPressedAsState()
-  val morph = remember { Morph(MaterialShapes.Cookie9Sided, MaterialShapes.Square) }
-  val morphProgress by
-    animateFloatAsState(
-      targetValue = if (playing) 1F else 0F,
-      animationSpec = spring(dampingRatio = 0.6F, stiffness = Spring.StiffnessMediumLow),
-      label = "playMorph",
-    )
   val scale by
     animateFloatAsState(
       targetValue = if (pressed) 0.86F else 1F,
@@ -91,7 +85,8 @@ fun PlayButton(
           scaleY = scale
           rotationZ = rotation
         }
-        .clip(MorphShape(morph, morphProgress.coerceIn(0F, 1F)))
+        // ux: e-ink: a plain circle that keeps its shape
+        .clip(CircleShape)
         .background(containerColor)
         .clickable(
           interactionSource = interactionSource,

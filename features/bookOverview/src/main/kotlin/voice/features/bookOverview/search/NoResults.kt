@@ -2,6 +2,7 @@
 
 package voice.features.bookOverview.search
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,7 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import voice.core.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -60,7 +61,7 @@ internal fun NoResults(
     Box(
       modifier =
         Modifier.size(128.dp)
-          .background(MaterialTheme.colorScheme.tertiaryContainer, MaterialShapes.Flower.toShape()),
+          .background(MaterialTheme.colorScheme.tertiaryContainer, CircleShape),
       contentAlignment = Alignment.Center,
     ) {
       Icon(

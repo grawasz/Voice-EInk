@@ -572,7 +572,10 @@ private fun SleepTimerState.toViewState(): BookPlayViewState.SleepTimerViewState
   when (this) {
     SleepTimerState.Disabled -> BookPlayViewState.SleepTimerViewState.Disabled
     is SleepTimerState.Enabled.WithDuration ->
-      BookPlayViewState.SleepTimerViewState.Enabled.WithDuration(this.leftDuration)
+      // ux: e-ink: whole minutes, rounded up, so the label changes once a minute
+      BookPlayViewState.SleepTimerViewState.Enabled.WithDuration(
+        (leftDuration.inWholeSeconds + 59).seconds.inWholeMinutes.minutes,
+      )
     SleepTimerState.Enabled.WithEndOfChapter ->
       BookPlayViewState.SleepTimerViewState.Enabled.WithEndOfChapter
   }

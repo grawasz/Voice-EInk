@@ -62,26 +62,6 @@ class SkipButtonTest {
   }
 
   @Test
-  fun `press animation remains enabled and responds to system setting changes`() {
-    motionScale.scaleFactor = 1F
-    setContent()
-    val initialBounds = compose.onNodeWithTag("rewind").getBoundsInRoot()
-    compose.onNodeWithTag("rewind").performTouchInput { down(center) }
-    compose.mainClock.advanceTimeBy(500)
-
-    val pressedBounds = compose.onNodeWithTag("rewind").getBoundsInRoot()
-    assertTrue(pressedBounds.right - pressedBounds.left > initialBounds.right - initialBounds.left)
-
-    compose.runOnIdle { motionScale.scaleFactor = 0F }
-    compose.mainClock.advanceTimeByFrame()
-    compose.waitForIdle()
-    compose.mainClock.advanceTimeBy(500)
-
-    assertEquals(initialBounds, compose.onNodeWithTag("rewind").getBoundsInRoot())
-    compose.onNodeWithTag("rewind").performTouchInput { up() }
-  }
-
-  @Test
   fun `skipping with animations off leaves the buttons as they are`() {
     setContent()
     val before = compose.onRoot().captureToImage().asAndroidBitmap()

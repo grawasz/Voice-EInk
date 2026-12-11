@@ -26,20 +26,21 @@ internal fun TransportControls(
 ) {
   Row(
     modifier = modifier,
-    horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+    horizontalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterHorizontally),
     verticalAlignment = Alignment.CenterVertically,
   ) {
     SkipButton(
       forward = false,
       amount = skipAmount,
       onClick = onRewindClick,
-      modifier = Modifier.fillMaxHeight(0.72F).testTag("rewind"),
+      modifier = Modifier.weight(1F, fill = false).fillMaxHeight(0.8F).testTag("rewind"),
     )
     PlayButton(
       playing = playing,
       onClick = onPlayClick,
       modifier =
         Modifier.playButtonSharedElementModifier(bookId)
+          .weight(1F, fill = false)
           .fillMaxHeight()
           .aspectRatio(1F, matchHeightConstraintsFirst = true),
     )
@@ -47,7 +48,7 @@ internal fun TransportControls(
       forward = true,
       amount = skipAmount,
       onClick = onFastForwardClick,
-      modifier = Modifier.fillMaxHeight(0.72F).testTag("fast_forward"),
+      modifier = Modifier.weight(1F, fill = false).fillMaxHeight(0.8F).testTag("fast_forward"),
     )
   }
 }

@@ -2,6 +2,7 @@
 
 package voice.core.ui
 
+import androidx.compose.foundation.shape.CircleShape
 import android.text.format.DateFormat
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
@@ -45,7 +46,8 @@ fun SupporterBadgeIcon(
     modifier = modifier.size(size),
     contentAlignment = Alignment.Center,
   ) {
-    val shape = style.shape.toShape()
+    // ux: e-ink: the same plain circle as the other icons
+    val shape = CircleShape
     Box(
       Modifier.matchParentSize()
         .graphicsLayer { rotationZ = clock.value * 12F }

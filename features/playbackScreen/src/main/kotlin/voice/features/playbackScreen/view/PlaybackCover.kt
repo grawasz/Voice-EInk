@@ -73,19 +73,21 @@ internal fun PlaybackCover(
   val haptics = LocalHapticFeedback.current
   val scale by
     animateFloatAsState(
-      targetValue = if (playing) 1F else 0.86F,
+      // ux: e-ink: the cover keeps its size, so a pause redraws only the play button
+      targetValue = 1F,
       animationSpec = spring(dampingRatio = 0.55F, stiffness = Spring.StiffnessLow),
       label = "coverScale",
     )
   val cornerPercent by
     animateFloatAsState(
-      targetValue = if (playing) 8F else 14F,
+      targetValue = 8F,
       animationSpec = spring(dampingRatio = 0.7F, stiffness = Spring.StiffnessLow),
       label = "coverCorner",
     )
   val elevation by
     animateDpAsState(
-      targetValue = if (playing) 28.dp else 4.dp,
+      // ux: e-ink: a shadow shows as gray noise
+      targetValue = 0.dp,
       animationSpec = spring(stiffness = Spring.StiffnessVeryLow),
       label = "coverElevation",
     )

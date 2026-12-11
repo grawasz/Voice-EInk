@@ -2,13 +2,15 @@
 
 package voice.core.ui
 
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,7 +38,9 @@ fun ShapedIcon(
     Box(
       Modifier.size(size)
         .graphicsLayer { rotationZ = shapeRotation }
-        .background(containerColor, shape.toShape()),
+        // ux: e-ink: one plain shape, with an outline so it also shows on a white container
+        .background(containerColor, CircleShape)
+        .border(2.dp, contentColorOutline(containerColor), CircleShape),
     )
     Icon(
       modifier = Modifier.size(size * 0.5F),
@@ -46,3 +50,6 @@ fun ShapedIcon(
     )
   }
 }
+
+private fun contentColorOutline(containerColor: Color): Color =
+  if (containerColor.luminance() > 0.5F) Color.Black else containerColor

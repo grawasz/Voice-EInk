@@ -24,7 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import voice.core.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
@@ -437,7 +437,7 @@ private fun HistoryEmpty(modifier: Modifier = Modifier) {
     Box(
       modifier =
         Modifier.size(120.dp)
-          .background(colors.secondaryContainer, MaterialShapes.Cookie12Sided.toShape()),
+          .background(colors.secondaryContainer, CircleShape),
       contentAlignment = Alignment.Center,
     ) {
       Icon(

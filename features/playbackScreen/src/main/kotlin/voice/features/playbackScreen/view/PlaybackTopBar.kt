@@ -2,6 +2,8 @@
 
 package voice.features.playbackScreen.view
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.IconButton
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -101,21 +103,12 @@ private fun TopBarButton(
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  FilledTonalIconButton(
-    onClick = onClick,
-    modifier = modifier,
-    shapes = IconButtonDefaults.shapes(),
-    colors = topBarButtonColors(),
-  ) {
+  // ux: e-ink: a plain icon, as the screen has enough outlines already
+  IconButton(onClick = onClick, modifier = modifier.size(56.dp)) {
     Icon(
+      modifier = Modifier.size(32.dp),
       painter = painterResource(icon),
       contentDescription = contentDescription,
     )
   }
 }
-
-@Composable
-private fun topBarButtonColors(): IconButtonColors =
-  IconButtonDefaults.filledTonalIconButtonColors(
-    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.9F),
-  )

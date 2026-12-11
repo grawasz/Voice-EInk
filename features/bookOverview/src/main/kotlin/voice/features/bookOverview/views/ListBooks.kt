@@ -2,6 +2,7 @@
 
 package voice.features.bookOverview.views
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -89,7 +90,7 @@ internal fun ListBookRow(
           modifier =
             Modifier.padding(end = 8.dp)
               .size(PartWidth)
-              .background(colors.primary, MaterialShapes.Cookie9Sided.toShape()),
+              .background(colors.primary, CircleShape),
           contentAlignment = Alignment.Center,
         ) {
           NowPlayingBars(playing = playing, color = colors.onPrimary)

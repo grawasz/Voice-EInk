@@ -293,7 +293,8 @@ class BookPlayViewTest {
   @GraphicsMode(GraphicsMode.Mode.NATIVE)
   fun `with large text on a small phone, 14_12_00 of book puts the time left at 1_75x on its own line`() {
     setPlayer(
-      window = { DpSize(360.dp, 780.dp) },
+      // ux: e-ink: the larger controls leave room for the book progress only on a taller window
+      window = { DpSize(360.dp, 960.dp) },
       fontScale = { 2F },
       state = {
         tenHourBook.copy(

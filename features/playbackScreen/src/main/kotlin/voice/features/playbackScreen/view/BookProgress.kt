@@ -38,12 +38,6 @@ internal fun BookProgress(
   onTimesChange: ((PlayerTimes) -> PlayerTimes) -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val progress by
-    animateFloatAsState(
-      targetValue = viewState.bookProgress,
-      animationSpec = spring(stiffness = Spring.StiffnessLow),
-      label = "bookProgress",
-    )
   val percentFormat = remember { NumberFormat.getPercentInstance() }
   val speedFormat = remember { DecimalFormat("0.0#") }
   val percent = percentFormat.format(viewState.bookProgress.toDouble())
@@ -54,8 +48,6 @@ internal fun BookProgress(
     (viewState.bookDuration - viewState.bookPlayedTime) /
       (if (atSpeed) viewState.playbackSpeed.coerceAtLeast(0.1F) else 1F).toDouble()
   val colors = MaterialTheme.colorScheme
-  val segments = viewState.chapterSegments
-  val currentSegment = viewState.chapterNumber - 1
 
   Column(
     modifier =
@@ -64,12 +56,7 @@ internal fun BookProgress(
           ProgressBarRangeInfo(current = viewState.bookProgress, range = 0F..1F)
       },
   ) {
-    BookBar(
-      segments = segments,
-      currentSegment = currentSegment,
-      progress = progress,
-    )
-    Spacer(Modifier.height(6.dp))
+    // ux: e-ink: one bar on the screen, the book has its numbers only
     ProgressLine {
       Text(
         text =
@@ -78,8 +65,8 @@ internal fun BookProgress(
             if (times.bookTimeListened) formatTime(viewState.bookPlayedTime.inWholeMilliseconds)
             else percent,
           ),
-        style = MaterialTheme.typography.labelLargeEmphasized.copy(fontFeatureSettings = "tnum"),
-        color = colors.primary,
+        style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
+        color = colors.onSurface,
         modifier =
           Modifier.clip(MaterialTheme.shapes.small).clickable {
             onTimesChange { it.copy(bookTimeListened = !it.bookTimeListened) }
@@ -97,7 +84,7 @@ internal fun BookProgress(
               speedFormat.format(viewState.playbackSpeed) + "×",
             )
           },
-        style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+        style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
         color = colors.onSurfaceVariant,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,

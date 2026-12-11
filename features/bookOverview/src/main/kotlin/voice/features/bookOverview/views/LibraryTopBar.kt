@@ -2,6 +2,7 @@
 
 package voice.features.bookOverview.views
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.fadeIn
@@ -132,7 +133,8 @@ private fun LibrarySearchPill(
         .fillMaxWidth()
         .height(SearchBarDefaults.InputFieldHeight),
     shape = shape,
-    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    color = MaterialTheme.colorScheme.surface,
+    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
   ) {
     Row(

@@ -2,6 +2,7 @@
 
 package voice.features.bookOverview.bottomSheet
 
+import androidx.compose.foundation.shape.CircleShape
 import android.text.format.Formatter
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
@@ -361,7 +362,6 @@ private fun StatusTile(
 ) {
   val colors = MaterialTheme.colorScheme
   val style = category.style()
-  val morph = remember(style.shape) { Morph(MaterialShapes.Circle, style.shape) }
   val progress by
     animateFloatAsState(
       targetValue = if (selected) 1F else 0F,
@@ -439,7 +439,7 @@ private fun StatusTile(
       Box(
         Modifier.matchParentSize()
           .graphicsLayer { rotationZ = progress * 30F }
-          .background(blobColor, MorphShape(morph, progress)),
+          .background(blobColor, CircleShape),
       )
       Icon(
         painter = painterResource(style.icon),

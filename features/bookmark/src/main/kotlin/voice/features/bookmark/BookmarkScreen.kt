@@ -2,6 +2,8 @@
 
 package voice.features.bookmark
 
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.foundation.BorderStroke
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -218,6 +220,10 @@ private fun BookmarkScreen(
         if (tab == BookmarkTab.Bookmarks) {
           val label = stringResource(R.string.bookmark_save_moment)
           ExtendedFloatingActionButton(
+            // ux: e-ink: black instead of a shadow, which shows as gray noise
+            containerColor = MaterialTheme.colorScheme.primary,
+            contentColor = MaterialTheme.colorScheme.onPrimary,
+            elevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
             text = { Text(label) },
             // a11y: the text alone doesn't reach accessibility services
             icon = {
@@ -338,7 +344,12 @@ private fun SortMenu(
         contentDescription = stringResource(R.string.bookmark_sort),
       )
     }
-    DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+    DropdownMenu(
+      expanded = expanded,
+      onDismissRequest = { expanded = false },
+      shadowElevation = 0.dp,
+      border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+    ) {
       BookmarkSort.entries.forEach { option ->
         DropdownMenuItem(
           text = {

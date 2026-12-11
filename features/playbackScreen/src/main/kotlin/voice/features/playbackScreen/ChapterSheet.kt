@@ -19,7 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import voice.core.ui.ModalBottomSheet
 import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.Surface
@@ -129,7 +129,7 @@ private fun ChapterItem(
           Modifier.size(44.dp)
             .background(
               color = if (active) colors.primary else colors.secondaryContainer,
-              shape = if (active) MaterialShapes.Cookie9Sided.toShape() else CircleShape,
+              shape = if (active) CircleShape else CircleShape,
             ),
         contentAlignment = Alignment.Center,
       ) {

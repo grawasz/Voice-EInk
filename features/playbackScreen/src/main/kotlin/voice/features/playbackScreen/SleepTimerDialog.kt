@@ -2,6 +2,7 @@
 
 package voice.features.playbackScreen
 
+import androidx.compose.foundation.shape.CircleShape
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -34,12 +35,12 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalButton
+import voice.core.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import voice.core.ui.ModalBottomSheet
 import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
 import androidx.compose.material3.Surface
@@ -238,7 +239,7 @@ private fun PresetButton(
       animationSpec = spring(dampingRatio = 0.4F, stiffness = Spring.StiffnessMedium),
       label = "presetScale",
     )
-  val shape = polygon.toShape()
+  val shape = CircleShape
   val description = minutes(time)
   Box(
     modifier =

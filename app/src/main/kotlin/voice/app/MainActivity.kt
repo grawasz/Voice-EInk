@@ -11,18 +11,20 @@ import android.view.ViewTreeObserver
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionLayout
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.net.toUri
@@ -42,12 +44,7 @@ import voice.core.logging.api.Logger
 import voice.core.ui.CoverColorsStore
 import voice.core.ui.CoverSeedColors
 import voice.core.ui.LocalCoverSeedColors
-import voice.core.ui.LocalPlayerDrag
-import voice.core.ui.LocalSharedTransitionScope
-import voice.core.ui.LocalSharesCovers
-import voice.core.ui.LocalSharesSeriesCovers
 import voice.core.ui.LocalSplashScreenHolds
-import voice.core.ui.PlayerDrag
 import voice.core.ui.PureBlackStore
 import voice.core.ui.SplashScreenHolds
 import voice.core.ui.ThemeColorSchemeStore
@@ -86,14 +83,20 @@ class MainActivity : AppCompatActivity() {
   private val splashScreenHolds = SplashScreenHolds()
   private var contentComposed = false
 
-  @OptIn(ExperimentalSharedTransitionApi::class)
+  @OptIn(ExperimentalComposeUiApi::class)
   override fun onCreate(savedInstanceState: Bundle?) {
     rootGraphAs<MainActivityGraph>().inject(this)
     super.onCreate(savedInstanceState)
 
     enableEdgeToEdge()
 
-    setContent {
+    // ux: e-ink: with a scale of zero, each Compose animation jumps to its end
+    val recomposer =
+      window.decorView.createLifecycleAwareWindowRecomposer(
+        coroutineContext = NoMotion,
+        lifecycle = lifecycle,
+      )
+    setContent(parent = recomposer) {
       // guard: only used initially, and computing them has side effects like starting playback
       val startDestinations = remember { startDestinationProvider(intent).toTypedArray() }
 
@@ -131,53 +134,20 @@ class MainActivity : AppCompatActivity() {
         val bottomSheetStrategy = remember { BottomSheetSceneStrategy<Destination.Compose>() }
         val dialogStrategy = remember { DialogSceneStrategy<Destination.Compose>() }
         val overlayStrategy = remember { OverlaySceneStrategy<Destination.Compose>() }
-        val density = LocalDensity.current
-        val windowWidth = LocalWindowInfo.current.containerSize.width
-        val playerDrag = remember { PlayerDrag() }
 
-        SharedTransitionLayout(Modifier.semantics { testTagsAsResourceId = true }) {
+        Box(Modifier.semantics { testTagsAsResourceId = true }) {
           CompositionLocalProvider(
-            LocalSharedTransitionScope provides this,
-            LocalSharesCovers provides ::sharesCovers,
-            LocalSharesSeriesCovers provides ::sharesSeriesCovers,
             LocalCoverSeedColors provides coverSeedColors.takeIf { coverColors },
             LocalSplashScreenHolds provides splashScreenHolds,
-            LocalPlayerDrag provides playerDrag,
           ) {
+            // ux: e-ink: screens switch in one step, as every frame of a transition leaves a ghost
+            val noTransition = EnterTransition.None togetherWith ExitTransition.None
             NavDisplay(
               backStack = backStack,
               sceneStrategies = listOf(bottomSheetStrategy, dialogStrategy, overlayStrategy),
-              sharedTransitionScope = this,
-              transitionSpec = {
-                if (
-                  isSharedElementTransition(initialState.destination(), targetState.destination())
-                ) {
-                  SharedElementFadeEnterTransition togetherWith SharedElementFadeExitTransition
-                } else {
-                  SharedXAxisEnterTransition(windowWidth) togetherWith
-                    SharedXAxisExitTransition(density)
-                }
-              },
-              popTransitionSpec = {
-                if (
-                  isSharedElementTransition(initialState.destination(), targetState.destination())
-                ) {
-                  SharedElementFadeEnterTransition togetherWith SharedElementFadeExitTransition
-                } else {
-                  SharedZAxisEnterTransition togetherWith SharedZAxisExitTransition
-                }
-              },
-              predictivePopTransitionSpec = {
-                if (playerDrag.active) {
-                  dragDownTransform()
-                } else if (
-                  isSharedElementTransition(initialState.destination(), targetState.destination())
-                ) {
-                  SharedElementFadeEnterTransition togetherWith SharedElementFadeExitTransition
-                } else {
-                  SharedZAxisEnterTransition togetherWith SharedZAxisExitTransition
-                }
-              },
+              transitionSpec = { noTransition },
+              popTransitionSpec = { noTransition },
+              predictivePopTransitionSpec = { noTransition },
               onBack = {
                 if (backStack.size > 1) {
                   backStack.removeLastOrNull()
@@ -273,6 +243,10 @@ class MainActivity : AppCompatActivity() {
     } catch (e: ActivityNotFoundException) {
       Logger.w(e, "Can't request ignoring battery optimizations")
     }
+  }
+
+  private object NoMotion : MotionDurationScale {
+    override val scaleFactor: Float = 0F
   }
 
   companion object {

@@ -130,7 +130,6 @@ class SeekSectionTest {
           playedTime = this.playedTime,
           duration = duration,
           playing = playing,
-          clock = { 0F },
           onSeek = {
             seekedTo = it
             this.playedTime = it

@@ -29,11 +29,11 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
+import voice.core.ui.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
+import voice.core.ui.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetValue.Expanded
 import androidx.compose.material3.SheetValue.Hidden
@@ -190,7 +190,7 @@ private fun EditorHeader(editor: BookmarkEditorViewState) {
               scaleY = pop.value
               rotationZ = (1F - pop.value) * -90F
             }
-            .background(colors.primary, MaterialShapes.SoftBurst.toShape()),
+            .background(colors.primary, CircleShape),
         contentAlignment = Alignment.Center,
       ) {
         Icon(
@@ -292,7 +292,6 @@ private fun KindTile(
 ) {
   val colors = MaterialTheme.colorScheme
   val style = bookmarkStyle(kind)
-  val morph = remember(style.polygon) { Morph(MaterialShapes.Circle, style.polygon) }
   val progress by
     animateFloatAsState(
       targetValue = if (selected) 1F else 0F,
@@ -324,7 +323,7 @@ private fun KindTile(
         modifier =
           Modifier.fillMaxSize()
             .graphicsLayer { rotationZ = progress * 20F }
-            .clip(MorphShape(morph, progress))
+            .clip(CircleShape)
             .background(if (selected) style.container else colors.surfaceContainerHighest),
         contentAlignment = Alignment.Center,
       ) {
