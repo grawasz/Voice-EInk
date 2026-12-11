@@ -29,8 +29,6 @@ The appearance settings are removed, because there is only one theme.
 
 Download the APK from the [latest release](https://github.com/grawasz/Voice-EInk/releases/latest), copy it to the reader and install it from the file manager.
 
-Version 1.0.0 was a debug build signed with another key. Uninstall it before you install a later version.
-
 To build the app from source:
 
 ```sh
