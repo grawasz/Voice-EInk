@@ -39,7 +39,7 @@ fun CheckBadge(
       modifier =
         Modifier.size(24.dp)
           .background(containerColor, CircleShape)
-          .border(2.dp, outlineColor, CircleShape),
+          .border(1.dp, outlineColor, CircleShape),
       contentAlignment = Alignment.Center,
     ) {
       Icon(

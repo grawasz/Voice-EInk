@@ -33,7 +33,7 @@ fun FilledTonalButton(
     enabled = enabled,
     colors =
       ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
-    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     contentPadding = contentPadding,
     content = content,
   )
@@ -53,7 +53,7 @@ fun FilledTonalIconButton(
     shapes = shapes,
     modifier = modifier,
     enabled = enabled,
-    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     content = content,
   )
 }

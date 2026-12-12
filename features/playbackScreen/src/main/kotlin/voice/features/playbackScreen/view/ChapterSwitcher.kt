@@ -68,7 +68,7 @@ internal fun ChapterSwitcher(
       modifier = Modifier.weight(1F).heightIn(min = ChapterButtonSize),
       shape = CircleShape,
       color = MaterialTheme.colorScheme.surface,
-      border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+      border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
       Row(
         modifier = Modifier.padding(start = 24.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),

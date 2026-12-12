@@ -60,7 +60,7 @@ fun ModalBottomSheet(
       modifier = Modifier.fillMaxWidth(),
       shape = BottomSheetDefaults.ExpandedShape,
       color = MaterialTheme.colorScheme.surface,
-      border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+      border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
       Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
         Box(Modifier.align(Alignment.CenterHorizontally)) { BottomSheetDefaults.DragHandle() }

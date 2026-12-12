@@ -134,7 +134,7 @@ private fun LibrarySearchPill(
         .height(SearchBarDefaults.InputFieldHeight),
     shape = shape,
     color = MaterialTheme.colorScheme.surface,
-    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
   ) {
     Row(

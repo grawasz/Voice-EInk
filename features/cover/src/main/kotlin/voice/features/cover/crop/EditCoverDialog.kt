@@ -95,7 +95,7 @@ fun EditCoverDialog(
     modifier = modifier,
     shape = MaterialTheme.shapes.extraLarge,
     color = colors.surfaceContainerHigh,
-    border = BorderStroke(2.dp, colors.outline),
+    border = BorderStroke(1.dp, colors.outline),
   ) {
     Column(Modifier.padding(24.dp)) {
       Row(verticalAlignment = Alignment.CenterVertically) {

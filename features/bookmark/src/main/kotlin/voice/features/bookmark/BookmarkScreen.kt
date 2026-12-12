@@ -348,7 +348,7 @@ private fun SortMenu(
       expanded = expanded,
       onDismissRequest = { expanded = false },
       shadowElevation = 0.dp,
-      border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+      border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
       BookmarkSort.entries.forEach { option ->
         DropdownMenuItem(

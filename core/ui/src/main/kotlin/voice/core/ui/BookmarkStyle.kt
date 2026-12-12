@@ -88,7 +88,7 @@ fun BookmarkBadge(
       modifier
         .size(size)
         .background(color = style.container, shape = CircleShape)
-        .border(2.dp, MaterialTheme.colorScheme.outline, CircleShape),
+        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
     contentAlignment = Alignment.Center,
   ) {
     if (style.icon != null) {

@@ -70,7 +70,7 @@ internal fun ContinueListeningCard(
           .fillMaxWidth()
           .clip(MaterialTheme.shapes.extraLargeIncreased)
           .background(colors.surface)
-          .border(2.dp, colors.outline, MaterialTheme.shapes.extraLargeIncreased)
+          .border(1.dp, colors.outline, MaterialTheme.shapes.extraLargeIncreased)
           .libraryItemClickable(selected, onClick = onClick, onLongClick = onLongClick)
           .testTag("continue_listening")
           .padding(20.dp),

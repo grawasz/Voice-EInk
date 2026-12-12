@@ -103,7 +103,7 @@ internal fun BoxScope.SelectionBadge(
         Modifier.size(24.dp)
           .background(colors.surface, CircleShape)
           .padding(2.dp)
-          .border(2.dp, colors.outline, CircleShape),
+          .border(1.dp, colors.outline, CircleShape),
     ) {
       Box(
         modifier =

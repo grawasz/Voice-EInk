@@ -399,7 +399,7 @@ private fun DrawScope.drawTrack(
 ) {
   val inset = HorizontalInset.toPx()
   val trackHeight = 14.dp.toPx()
-  val border = 2.dp.toPx()
+  val border = 1.dp.toPx()
   val width = size.width - 2 * inset
   val top = (size.height - trackHeight) / 2
   val radius = CornerRadius(trackHeight / 2)

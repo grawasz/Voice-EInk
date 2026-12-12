@@ -58,7 +58,7 @@ internal fun SettingsIsland(
   content: @Composable ColumnScope.() -> Unit,
 ) {
   Surface(
-    border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     modifier = modifier.fillMaxWidth(),
     shape = MaterialTheme.shapes.extraLargeIncreased,
     color = containerColor,

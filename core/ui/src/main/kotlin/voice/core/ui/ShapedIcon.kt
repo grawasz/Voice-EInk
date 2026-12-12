@@ -40,7 +40,7 @@ fun ShapedIcon(
         .graphicsLayer { rotationZ = shapeRotation }
         // ux: e-ink: one plain shape, with an outline so it also shows on a white container
         .background(containerColor, CircleShape)
-        .border(2.dp, contentColorOutline(containerColor), CircleShape),
+        .border(1.dp, contentColorOutline(containerColor), CircleShape),
     )
     Icon(
       modifier = Modifier.size(size * 0.5F),

@@ -55,7 +55,7 @@ fun SupporterBadgeIcon(
           if (earned) {
             Modifier.background(style.container, shape)
           } else {
-            Modifier.border(2.dp, outline, shape)
+            Modifier.border(1.dp, outline, shape)
           },
         ),
     )

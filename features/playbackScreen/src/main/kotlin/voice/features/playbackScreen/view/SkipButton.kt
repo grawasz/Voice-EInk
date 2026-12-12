@@ -48,7 +48,7 @@ internal fun SkipButton(
       shape = CircleShape,
       color = MaterialTheme.colorScheme.surface,
       contentColor = MaterialTheme.colorScheme.onSurface,
-      border = BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+      border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
       Column(
         horizontalAlignment = Alignment.CenterHorizontally,

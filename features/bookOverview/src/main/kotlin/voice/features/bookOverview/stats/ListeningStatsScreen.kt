@@ -241,7 +241,7 @@ private fun Hero(
   Surface(
     shape = MaterialTheme.shapes.extraLargeIncreased,
     color = colors.surface,
-    border = BorderStroke(2.dp, colors.outline),
+    border = BorderStroke(1.dp, colors.outline),
     modifier = Modifier.fillMaxWidth(),
   ) {
     Column(Modifier.padding(start = 24.dp, end = 12.dp, top = 12.dp, bottom = 20.dp)) {
